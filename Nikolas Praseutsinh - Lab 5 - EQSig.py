@@ -39,29 +39,13 @@ sigList = makeSigList(eData)
 #Sort the list from smallest to largest
 sigList.sort()
 
-#Find the minimum and maximum values
-minimum = min(sigList)
-maximum = max(sigList)
-
-#Calculate the mean
-mean = statistics.mean(sigList)
-
-#Calculate the median
-median = statistics.median(sigList)
-
-#Calculate the standard deviation
-standardDeviation = statistics.stdev(sigList)
-
-#Find the modes
-modes = statistics.multimode(sigList)
-
 #Print all the results
-print(f"The minimum sig is {minimum:.3f}")
-print(f"The maximum sig is {maximum:.3f}")
-print(f"The mean sig is {mean:.3f}")
-print(f"The median sig is {median:.3f}")
-print(f"The standard deviation is {standardDeviation:.3f}")
+print(f"The minimum sig is {min(sigList):.3f}")
+print(f"The maximum sig is {max(sigList):.3f}")
+print(f"The mean sig is {statistics.mean(sigList):.3f}")
+print(f"The median sig is {statistics.median(sigList):.3f}")
+print(f"The standard deviation is {statistics.stdev(sigList):.3f}")
 
 #Print the modes
-for sig in modes:
+for sig in statistics.multimode(sigList):
     print(f"The mode sig is {sig:.3f}")
