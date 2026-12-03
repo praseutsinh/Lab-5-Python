@@ -7,7 +7,7 @@ Lab 5: Earthquake Significance
 
 import json
 import urllib.request
-import math
+import statistics
 
 #Function to create a list of earthquake significance
 def makeSigList(earthquakeData):
@@ -39,74 +39,29 @@ sigList = makeSigList(eData)
 #Sort the list from smallest to largest
 sigList.sort()
 
-#Find the amount of values in the list
-count = len(sigList)
-
 #Find the minimum and maximum values
 minimum = min(sigList)
 maximum = max(sigList)
 
 #Calculate the mean
-total = 0
+mean = statistics.mean(sigList)
 
-for sig in sigList:
-    total += sig
-
-mean = total / count
-
-#Find the middle of the list
-middle = count // 2
-
-#Checks if the amount of values is even or odd
-if count % 2 == 0:
-    median = (sigList[middle - 1] + sigList[middle]) / 2
-else:
-    median = sigList[middle]
+#Calculate the median
+median = statistics.median(sigList)
 
 #Calculate the standard deviation
-total = 0
+standardDeviation = statistics.stdev(sigList)
 
-#Subtract the mean from each value and square it
-for sig in sigList:
-    difference = sig - mean
-    total += difference ** 2
-
-#Divide by the amount of values minus 1 and square root it
-standardDeviation = math.sqrt(total / (count - 1))
-
-#Create a dictionary to count each significance
-countDict = {}
-
-for sig in sigList:
-
-    #Checks if the significance is already in the dictionary
-    if sig in countDict:
-        countDict[sig] += 1
-    else:
-        countDict[sig] = 1
-
-#Find the highest count in the dictionary
-maxCount = max(countDict.values())
-
-#Function to round and add 3 decimal places
-def decimalPlaces(number):
-    text = str(round(float(number), 3))
-
-    #Add zeros if there are less than 3 decimal places
-    while len(text.split(".")[1]) < 3:
-        text += "0"
-
-    return text
-
+#Find the modes
+modes = statistics.multimode(sigList)
 
 #Print all the results
-print("The minimum sig is", decimalPlaces(minimum))
-print("The maximum sig is", decimalPlaces(maximum))
-print("The mean sig is", decimalPlaces(mean))
-print("The median sig is", decimalPlaces(median))
-print("The standard deviation is", decimalPlaces(standardDeviation))
+print(f"The minimum sig is {minimum:.3f}")
+print(f"The maximum sig is {maximum:.3f}")
+print(f"The mean sig is {mean:.3f}")
+print(f"The median sig is {median:.3f}")
+print(f"The standard deviation is {standardDeviation:.3f}")
 
-#Find and print the modes
-for sig in countDict:
-    if countDict[sig] == maxCount:
-        print("The mode sig is", decimalPlaces(sig))
+#Print the modes
+for sig in modes:
+    print(f"The mode sig is {sig:.3f}")
